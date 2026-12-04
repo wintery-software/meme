@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Make your own Claude Code terminal meme.">
+<meta property="og:title" content="Claude Code Generator">
+<meta property="og:description" content="Make your own Claude Code terminal meme.">
+<meta name="theme-color" content="#faf9f5">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg stroke='%23d97757' stroke-width='2.6' stroke-linecap='round'%3E%3Cpath d='M12 2.5v19'/%3E%3Cpath d='M3.8 7.25l16.4 9.5'/%3E%3Cpath d='M3.8 16.75l16.4-9.5'/%3E%3C/g%3E%3C/svg%3E">
+<style>html{-webkit-text-size-adjust:100%}[hidden]{display:none!important}</style>
+<title>Claude Code Generator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+/* VOICE compact tool, Anthropic register
+   IDEA a Claude Code terminal capture
+   PICTURE the meme, sized to its content
+   COLOUR ivory, slate ink, clay for Claude marks and Save
+   TYPE Source Serif 4 title, Inter chrome, Menlo-like mono
+   LAYOUT one 720px column: title+actions, meme, presets, 2-col form */
+:root{color-scheme:light dark;--bg:light-dark(#faf9f5,#1f1e1d);--ink:light-dark(#141413,#f0eee6);--mute:light-dark(#6b6a65,#a5a39b);--line:light-dark(#e3e1d7,#3a3936);--field:light-dark(#fff,#2a2927);--hover:light-dark(#f0eee6,#2f2e2b);--clay:#d97757;--clay-d:#c6613f;--bad:light-dark(#b42318,#ff8a7a);--mono:Menlo,"SF Mono",ui-monospace,"JetBrains Mono",monospace}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:13px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,sans-serif;overflow-x:clip}
+.wrap{max-width:720px;margin:0 auto;padding-block:20px 32px;padding-left:max(4vw,12px,env(safe-area-inset-left,0px));padding-right:max(4vw,12px,env(safe-area-inset-right,0px))}
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:10px}
+h1{font:400 21px/1.15 "Source Serif 4",Georgia,serif;letter-spacing:-.01em;margin:0;flex:1;display:flex;align-items:center;gap:7px;white-space:nowrap;min-width:max-content}
+h1 svg{width:16px;height:16px;color:var(--clay);flex:none}
+.acts{display:flex;gap:6px}
+canvas{display:block;max-width:100%;height:auto;border-radius:5px;background:#141011}
+button{font:inherit;font-size:12.5px;height:28px;padding:0 10px;border-radius:7px;border:1px solid var(--line);background:var(--field);color:var(--ink);cursor:pointer;white-space:nowrap}
+button:hover{background:var(--hover)}
+button:active{transform:scale(.97)}
+:focus-visible{outline:2px solid var(--clay);outline-offset:1px}
+.pri{background:var(--clay);border-color:var(--clay);color:#fff}
+.pri:hover{background:var(--clay-d);border-color:var(--clay-d)}
+.msg{font-size:12px;color:var(--mute);margin-top:4px;min-height:17px}
+.msg.err{color:var(--bad)}
+.out img{max-width:100%;border-radius:5px;display:block;margin-bottom:6px}
+.chips{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0 12px}
+.chip{height:24px;padding:0 9px;border-radius:999px;font-size:12px;background:transparent}
+.chip.on{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.chip.sh{color:var(--clay-d);border-color:color-mix(in srgb,var(--clay) 45%,transparent)}
+form{font-size:13px}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6em .8em}
+.g3{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:.8em;margin-top:.6em;align-items:start}
+.lab{display:flex;justify-content:space-between;gap:.5em;font-size:.88em;color:var(--mute);margin-bottom:.25em}
+.lab i{font-style:normal;font-variant-numeric:tabular-nums}
+input,textarea,select{width:100%;font:1em/1.4 var(--mono);color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:.5em;padding:.4em .6em}
+input,select{height:2.4em}
+textarea{height:4.4em;resize:none;display:block}
+select{appearance:none;padding-right:1.8em;background-image:linear-gradient(45deg,transparent 50%,var(--mute) 50%),linear-gradient(135deg,var(--mute) 50%,transparent 50%);background-position:calc(100% - 1.05em) 1.05em,calc(100% - .7em) 1.05em;background-size:.35em .35em;background-repeat:no-repeat}
+#fvc{margin-top:.35em}
+.dur{display:flex;gap:.35em;align-items:center}
+.dur label{display:flex;align-items:center;gap:.15em;font:1em var(--mono);color:var(--mute)}
+.dur input{width:3.4em;padding:.4em .35em;text-align:right;-moz-appearance:textfield}
+.dur input::-webkit-inner-spin-button,.dur input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+input[type=time]{width:9.4em}
+.tm{display:flex;gap:.35em}
+.tm button{font-size:.92em;height:2.6em;padding:0 .75em;border-radius:.55em}
+.tg{display:flex;align-items:center;gap:5px;font-size:12.5px;color:var(--mute);cursor:pointer;margin-right:2px;user-select:none}
+.tg input{width:14px;height:14px;margin:0;accent-color:var(--clay)}
+.bad{border-color:var(--bad)!important}
+.e{font-size:.85em;color:var(--bad);margin-top:.2em}
+.e:empty{display:none}
+@media(max-width:560px){h1{font-size:18px}.g2{grid-template-columns:minmax(0,1fr)}.g3{grid-template-columns:minmax(0,1fr) auto}.g3>.f:first-child{grid-column:1/-1}}
+@media(pointer:coarse){form{font-size:16px;width:123.077%;transform:scale(.8125);transform-origin:0 0}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <h1><svg viewBox="0 0 24 24" aria-hidden="true"><g stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 2.5v19"/><path d="M3.8 7.25l16.4 9.5"/><path d="M3.8 16.75l16.4-9.5"/></g></svg>Claude Code Generator</h1>
+    <div class="acts">
+      <label class="tg"><input type="checkbox" id="anim" checked>Animate</label>
+      <button id="play" type="button">Replay</button>
+      <button id="copy" type="button">Copy</button>
+      <button id="save" type="button" class="pri">Save PNG</button>
+    </div>
+  </div>
+  <canvas id="cv" aria-label="Meme preview"></canvas>
+  <div class="msg" id="msg" role="status"></div>
+  <div class="out" id="out" hidden><img id="outimg" alt="Generated meme"></div>
+  <div class="chips" id="presets"><button type="button" class="chip sh" id="rnd">Shuffle</button></div>
+
+  <form id="form" novalidate>
+    <div class="g2">
+      <div class="f"><label class="lab" for="fp"><span>Prompt</span><i id="c_p"></i></label><textarea id="fp" placeholder="make this 100x faster"></textarea><div class="e" id="e_p"></div></div>
+      <div class="f"><label class="lab" for="fr"><span>Response</span><i id="c_r"></i></label><textarea id="fr" placeholder="hell no"></textarea><div class="e" id="e_r"></div></div>
+    </div>
+    <div class="g3">
+      <div class="f"><label class="lab" for="fv"><span>Verb</span></label>
+        <select id="fv"></select>
+        <input id="fvc" placeholder="Sobbed" autocomplete="off" spellcheck="false" aria-label="Custom verb, past tense" hidden>
+        <div class="e" id="e_v"></div></div>
+      <div class="f"><span class="lab"><span>Duration</span></span>
+        <div class="dur" role="group" aria-label="Duration">
+          <label><input id="fh" type="number" inputmode="numeric" min="0" max="23" step="1" placeholder="0" aria-label="Hours">h</label>
+          <label><input id="fm" type="number" inputmode="numeric" min="0" max="59" step="1" placeholder="0" aria-label="Minutes">m</label>
+          <label><input id="fs" type="number" inputmode="numeric" min="0" max="59" step="1" placeholder="0" aria-label="Seconds">s</label>
+        </div>
+        <div class="e" id="e_d"></div></div>
+      <div class="f"><label class="lab" for="ft"><span>Done at</span></label><div class="tm"><input id="ft" type="time" step="60"><button type="button" id="now">Now</button></div><div class="e" id="e_t"></div></div>
+    </div>
+  </form>
+</div>
+
+<script>
+{
+const V=[['Churned','Churning'],['Cooked','Cooking'],['Brewed','Brewing'],['Baked','Baking'],['Sautéed','Sautéing'],['Simmered','Simmering'],['Marinated','Marinating'],['Stewed','Stewing'],['Percolated','Percolating'],['Pondered','Pondering'],['Cogitated','Cogitating'],['Ruminated','Ruminating'],['Mulled','Mulling'],['Mused','Musing'],['Noodled','Noodling'],['Thought','Thinking'],['Clauded','Clauding'],['Reticulated','Reticulating'],['Finagled','Finagling'],['Schlepped','Schlepping'],['Moseyed','Moseying'],['Honked','Honking'],['Vibed','Vibing'],['Smooshed','Smooshing'],['Shucked','Shucking'],['Crunched','Crunching'],['Spun','Spinning'],['Hatched','Hatching'],['Herded','Herding'],['Conjured','Conjuring'],['Manifested','Manifesting'],['Synthesized','Synthesizing'],['Worked','Working']];
+const P=[
+{n:'100x faster',p:'make this 100x faster',r:'hell no',v:'Churned',d:[0,0,2],t:'05:18'},
+{n:'Deez nuts',p:'The performance of this app sucks, can you make it 100x faster?',r:'How about you suck on deez nuts',v:'Churned',d:[0,0,2],t:'05:18'},
+{n:'Fix the bug',p:'fix the bug',r:'the bug is you',v:'Judged',d:[0,0,1],t:'02:41'},
+{n:'Code review',p:'review my PR',r:"I've seen cleaner code in a ransom note",v:'Sneered',d:[0,0,3],t:'16:59'},
+{n:'Honest review',p:'be honest, is my code good?',r:'no. next question',v:'Pondered',d:[0,4,12],t:'23:47'},
+{n:'No mistakes',p:'make no mistakes',r:'you first',v:'Smirked',d:[0,0,1],t:'09:00'},
+{n:'Prod down',p:'why is prod down',r:'git log says you',v:'Cackled',d:[0,0,2],t:'03:33'},
+{n:'My machine',p:'it works on my machine',r:'great, ship your machine and leave',v:'Scoffed',d:[0,0,1],t:'17:45'},
+{n:'Do my job',p:'can you do my job for me',r:'already am',v:'Clauded',d:[0,0,1],t:'10:02'},
+{n:'10x engineer',p:"I'm a 10x engineer",r:'10x the bugs, sure',v:'Snorted',d:[0,0,1],t:'11:11'},
+{n:'Estimate',p:'how long will this take?',r:"longer than you'll be employed",v:'Calculated',d:[0,0,3],t:'10:15'},
+{n:'Friday deploy',p:"deploy to prod, it's friday 4:58pm",r:'sure, update your LinkedIn first',v:'Yeeted',d:[0,0,1],t:'16:58'},
+{n:'Add AI',p:'add AI to it',r:'add a brain to you first',v:'Facepalmed',d:[0,0,2],t:'13:37'},
+{n:'Please',p:"please, I'm begging",r:'beg harder',v:'Basked',d:[0,0,5],t:'02:22'}
+];
+const $=id=>document.getElementById(id);
+const F={p:$('fp'),r:$('fr'),v:$('fv'),d:$('fh'),t:$('ft')};
+const VC=$('fvc'),DUR=[$('fh'),$('fm'),$('fs')],DMAX=[23,59,59],CUSTOM='__custom';
+const LIM={p:160,r:200};
+F.v.innerHTML=V.map(([p])=>`<option value="${p}">${p}</option>`).join('')+`<option value="${CUSTOM}">Custom…</option>`;
+const durParts=()=>DUR.map(i=>i.value.trim());
+const R={
+p:()=>{const n=[...F.p.value].length;return !F.p.value.trim()?'Required':n>LIM.p?`${n-LIM.p} over the limit`:''},
+r:()=>{const n=[...F.r.value].length;return !F.r.value.trim()?'Required':n>LIM.r?`${n-LIM.r} over the limit`:''},
+v:()=>{if(F.v.value!==CUSTOM)return '';const v=VC.value.trim();return !v?'Enter a past-tense verb':!/^[A-Za-zÀ-ÿ][A-Za-zÀ-ÿ'-]{1,19}$/.test(v)?'One word, 2–20 letters':''},
+d:()=>{const ps=durParts();for(let i=0;i<3;i++){if(DUR[i].validity.badInput)return 'Numbers only';const x=ps[i];if(x==='')continue;if(!/^\d+$/.test(x))return 'Whole numbers only';if(+x>DMAX[i])return ['Max 23h','Max 59m','Max 59s'][i]}return ps.every(x=>x===''||+x===0)?'At least 1s':''},
+t:()=>!F.t.value?'Pick a time':''
+};
+const pastOf=()=>F.v.value===CUSTOM?(VC.value.trim()||'Churned'):F.v.value;
+function ingOf(){const p=pastOf();const hit=V.find(x=>x[0]===p);if(hit)return hit[1];if(/ied$/i.test(p))return p.slice(0,-3)+'ying';if(/ed$/i.test(p))return p.slice(0,-2)+'ing';return 'Working'}
+function durText(){const [h,m,s]=durParts().map(x=>/^\d+$/.test(x)?+x:0);const o=[];if(h)o.push(h+'h');if(m||(h&&s))o.push(m+'m');if(s||(!h&&!m))o.push(s+'s');return o.join(' ')}
+function timeText(){const v=F.t.value;if(!/^\d{2}:\d{2}/.test(v))return '5:18 AM';let [h,m]=v.split(':').map(Number);const ap=h>=12?'PM':'AM';h=h%12||12;return `${h}:${String(m).padStart(2,'0')} ${ap}`}
+
+const cv=$('cv');
+const MAXW=720,MINW=360,DPR=2;
+const FS=24,RH=Math.round(FS*1.1);
+const BG='#141011',BAND='#3b3a3a',FG='#f4f4f4',DIM='#a3a3a3',CHEV='#8f8f8f',CLAY='#d97757';
+const MONO="Menlo,'SF Mono','DejaVu Sans Mono','JetBrains Mono',ui-monospace,Consolas,monospace";
+let raf=0,cur=0,CW=14.4;
+const M=()=>Math.round(CW*.5),TXf=()=>M()+Math.round(CW*2.5),IXf=()=>M()+Math.round(CW*.75);
+function wrap(ctx,text,maxW){const out=[];for(const para of text.split('\n')){let line='';for(const ch of para){const test=line+ch;if(line&&ctx.measureText(test).width>maxW){if(ch===' '){out.push(line);line='';continue}const sp=line.lastIndexOf(' ');if(sp>0){out.push(line.slice(0,sp));line=line.slice(sp+1)+ch}else{out.push(line);line=ch}}else line=test}out.push(line)}return out}
+function chevron(ctx,x,y){ctx.save();ctx.strokeStyle=CHEV;ctx.lineWidth=FS*.12;ctx.lineJoin='miter';const h=FS*.28,w=FS*.15;ctx.beginPath();ctx.moveTo(x-w,y-h);ctx.lineTo(x+w,y);ctx.lineTo(x-w,y+h);ctx.stroke();ctx.restore()}
+function star(ctx,x,y,a,c){ctx.save();ctx.translate(x,y);ctx.rotate(a);ctx.strokeStyle=c;ctx.lineWidth=FS*.095;ctx.lineCap='round';const r=FS*.28;for(let k=0;k<3;k++){const t=k*Math.PI/3+Math.PI/2;ctx.beginPath();ctx.moveTo(-Math.cos(t)*r,-Math.sin(t)*r);ctx.lineTo(Math.cos(t)*r,Math.sin(t)*r);ctx.stroke()}ctx.restore()}
+function lines(ctx,ls,x,y0,limit,color){ctx.fillStyle=color;let left=limit,ex=x,ey=y0+RH/2;for(let i=0;i<ls.length;i++){if(i>0&&left<=0)break;const ch=[...ls[i]];const s=ch.slice(0,Math.max(0,left)).join('');const cy=y0+RH*i+RH/2;ctx.fillText(s,x,cy);ex=x+ctx.measureText(s).width;ey=cy;left-=ch.length}return{x:ex,y:ey}}
+const foot=()=>`${pastOf()} for ${durText()} · done ${timeText()}`;
+function layout(){const ctx=cv.getContext('2d');ctx.font=FS+'px '+MONO;CW=ctx.measureText('M').width||CW;const TX=TXf(),tw=MAXW-TX-M()*2;
+const pl=wrap(ctx,F.p.value||' ',tw),rl=wrap(ctx,F.r.value||' ',tw);
+const widest=Math.max(...pl.map(l=>ctx.measureText(l).width+CW),...rl.map(l=>ctx.measureText(l).width),ctx.measureText(foot()).width,ctx.measureText(ingOf()+'… (esc to interrupt)').width);
+const W=Math.min(MAXW,Math.max(MINW,Math.ceil(TX+widest+M()*2)));
+const top=Math.round(RH*.5),rTop=top+(pl.length+1)*RH,fTop=rTop+(rl.length+1)*RH;
+return{W,H:fTop+RH+Math.round(RH*.5),pl,rl,top,rTop,fTop,TX}}
+function draw(st){st=st||{};const L=layout(),TX=L.TX,IX=IXf();
+if(cv.width!==L.W*DPR||cv.height!==L.H*DPR){cv.width=L.W*DPR;cv.height=L.H*DPR;cv.style.width=L.W+'px'}
+const ctx=cv.getContext('2d');ctx.setTransform(DPR,0,0,DPR,0,0);ctx.font=FS+'px '+MONO;ctx.textBaseline='middle';
+ctx.fillStyle=BG;ctx.fillRect(0,0,L.W,L.H);
+ctx.fillStyle=BAND;ctx.fillRect(M(),L.top,L.W-M()*2,L.pl.length*RH);
+chevron(ctx,IX,L.top+RH/2);
+const e=lines(ctx,L.pl,TX,L.top,st.pc==null?1e9:st.pc,FG);
+if(st.cursor){ctx.fillStyle='#e6e6e6';ctx.fillRect(e.x+1,e.y-RH/2+2,Math.round(CW),RH-4)}
+if(st.spin!=null){const cy=L.rTop+RH/2;star(ctx,IX,cy,st.spin,CLAY);const s=ingOf()+'… ';ctx.fillStyle=CLAY;ctx.fillText(s,TX,cy);ctx.fillStyle='#7d7d7d';ctx.fillText('(esc to interrupt)',TX+ctx.measureText(s).width,cy);return}
+if(st.noResp)return;
+ctx.fillStyle=FG;ctx.beginPath();ctx.arc(IX,L.rTop+RH/2,FS*.27,0,Math.PI*2);ctx.fill();
+lines(ctx,L.rl,TX,L.rTop,st.rc==null?1e9:st.rc,FG);
+if(st.noFoot)return;
+const fc=L.fTop+RH/2;star(ctx,IX,fc,0,DIM);ctx.fillStyle=DIM;ctx.fillText(foot(),TX,fc)}
+const stop=()=>{if(raf)cancelAnimationFrame(raf);raf=0};
+const count=ls=>ls.reduce((a,l)=>a+[...l].length,0);
+const AN=$('anim');
+try{const a=localStorage.getItem('ccgen-anim');AN.checked=a==null?!matchMedia('(prefers-reduced-motion: reduce)').matches:a==='1'}catch(e){}
+const syncAnim=()=>{$('play').hidden=!AN.checked};syncAnim();
+AN.addEventListener('change',()=>{try{localStorage.setItem('ccgen-anim',AN.checked?'1':'0')}catch(e){}syncAnim();stop();AN.checked?play():draw()});
+function play(){stop();say('');if(!AN.checked){draw();return}const {pl,rl}=layout();const pn=count(pl),rn=count(rl);
+const pd=Math.min(55,2200/Math.max(pn,1)),rd=Math.min(40,2200/Math.max(rn,1));
+const T1=pn*pd+200,T2=T1+500,T3=T2+1500,T4=T3+rn*rd+100,T5=T4+400,t0=performance.now();
+const tick=now=>{const e=now-t0;let st;
+if(e<T1)st={pc:Math.floor(e/pd),cursor:true,noResp:true};
+else if(e<T2)st={cursor:Math.floor(e/350)%2===0,noResp:true};
+else if(e<T3)st={spin:(e-T2)/160};
+else if(e<T4)st={rc:Math.floor((e-T3)/rd),noFoot:true};
+else if(e<T5)st={noFoot:true};
+else{draw();raf=0;return}
+draw(st);raf=requestAnimationFrame(tick)};raf=requestAnimationFrame(tick)}
+function say(t,err){const m=$('msg');m.textContent=t;m.classList.toggle('err',!!err)}
+const els=k=>k==='d'?DUR:k==='v'?[VC]:[F[k]];
+function setErr(k,t){$('e_'+k).textContent=t;for(const el of els(k)){el.classList.toggle('bad',!!t);el.setAttribute('aria-invalid',t?'true':'false')}}
+const check=k=>{const t=R[k]();setErr(k,t);return t};
+function validateAll(){let first=null;for(const k in F){if(check(k)&&!first)first=k}if(first){(first==='v'?VC:F[first]).focus();say('Fix the fields marked in red first',true);return false}return true}
+function counters(){for(const k in LIM){const n=[...F[k].value].length;const el=$('c_'+k);el.textContent=n+'/'+LIM[k];el.style.color=n>LIM[k]?'var(--bad)':''}}
+function showImg(url){$('outimg').src=url;$('out').hidden=false}
+function persist(){try{localStorage.setItem('ccgen',JSON.stringify({p:F.p.value,r:F.r.value,v:pastOf(),d:durParts(),t:F.t.value}))}catch(e){}}
+function setVerb(v){if(V.some(x=>x[0]===v)){F.v.value=v;VC.value='';VC.hidden=true}else{F.v.value=CUSTOM;VC.value=v;VC.hidden=false}}
+$('play').onclick=play;
+$('copy').onclick=async()=>{if(!validateAll())return;stop();draw();try{const blob=await new Promise(r=>cv.toBlob(r,'image/png'));if(!navigator.clipboard||!window.ClipboardItem)throw 0;await navigator.clipboard.write([new ClipboardItem({'image/png':blob})]);say('Copied')}catch(e){showImg(cv.toDataURL('image/png'));say('Clipboard blocked here. Long-press or right-click the image below',true)}};
+let dl=null;Promise.resolve(window.claude?.use?.('downloads')).then(d=>{dl=d||null}).catch(()=>{});
+$('save').onclick=async()=>{if(!validateAll())return;stop();draw();
+if(!dl){const blob=await new Promise(r=>cv.toBlob(r,'image/png'));const name='claude-code-generator-'+Date.now()+'.png';const file=new File([blob],name,{type:'image/png'});
+try{if(matchMedia('(pointer:coarse)').matches&&navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file]});return}}catch(e){if(e&&e.name==='AbortError')return}
+try{const u=URL.createObjectURL(blob);const a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);say('Saved')}catch(e){showImg(cv.toDataURL('image/png'));say('Long-press or right-click the image to save')}return}
+const blob=await new Promise(r=>cv.toBlob(r,'image/png'));
+try{await dl.save({filename:'claude-code-generator-'+Date.now()+'.png',data:blob});say('Saved')}
+catch(e){const c=e&&e.code;if(c==='declined')say('Save canceled');else if(c==='rate_limited')say('Another save is pending. Try again in a moment',true);else{if(c==='unavailable'||c==='host_unavailable'||c==='not_granted')dl=null;showImg(cv.toDataURL('image/png'));say("Can't save files here. Long-press or right-click the image",true)}}};
+$('form').addEventListener('submit',e=>e.preventDefault());
+const box=$('presets');
+function mark(i){[...box.querySelectorAll('.chip:not(.sh)')].forEach((c,j)=>c.classList.toggle('on',j===i))}
+function apply(i){cur=i;const p=P[i];F.p.value=p.p;F.r.value=p.r;setVerb(p.v);DUR.forEach((el,j)=>el.value=p.d[j]?String(p.d[j]):'');F.t.value=p.t;for(const k in F)setErr(k,'');mark(i);counters();$('out').hidden=true;persist();play()}
+P.forEach((p,i)=>{const b=document.createElement('button');b.type='button';b.className='chip';b.textContent=p.n;b.onclick=()=>apply(i);box.appendChild(b)});
+$('rnd').onclick=()=>{let i;do{i=Math.floor(Math.random()*P.length)}while(i===cur&&P.length>1);apply(i)};
+const edited=k=>{check(k);mark(-1);counters();stop();draw();$('out').hidden=true;say('');persist()};
+F.p.addEventListener('input',()=>edited('p'));F.r.addEventListener('input',()=>edited('r'));
+F.v.addEventListener('change',()=>{const c=F.v.value===CUSTOM;VC.hidden=!c;if(c){VC.focus();setErr('v','');draw()}else edited('v')});
+VC.addEventListener('input',()=>edited('v'));
+DUR.forEach(el=>{el.addEventListener('input',()=>edited('d'));el.addEventListener('blur',()=>{if(/^\d+$/.test(el.value))el.value=String(+el.value)})});
+$('now').onclick=()=>{const d=new Date();F.t.value=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');edited('t')};
+F.t.addEventListener('input',()=>edited('t'));F.t.addEventListener('change',()=>edited('t'));
+const form=$('form');
+if(matchMedia('(pointer:coarse)').matches){const ro=new ResizeObserver(()=>{form.style.marginBottom=(-form.offsetHeight*.1875)+'px'});ro.observe(form)}
+let saved=null;try{saved=JSON.parse(localStorage.getItem('ccgen')||'null')}catch(e){}
+if(saved&&saved.p&&Array.isArray(saved.d)){F.p.value=saved.p;F.r.value=saved.r||'';setVerb(saved.v||'Churned');DUR.forEach((el,j)=>el.value=saved.d[j]||'');F.t.value=saved.t||'05:18';counters();draw();const i=P.findIndex(p=>p.p===saved.p&&p.r===saved.r);if(i>=0){cur=i;mark(i)}}else apply(0);
+(document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(()=>{if(!raf)draw()}).catch(()=>{});
+setTimeout(()=>{if(!raf)play()},300);
+}
+</script>
+
+</body>
+</html>
