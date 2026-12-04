@@ -1,7 +1,17 @@
 name = "meme"
+main = "src/worker.js"
 compatibility_date = "2026-11-01"
 workers_dev = false
 routes = [{ pattern = "meme.wintery.io", custom_domain = true }]
 
 [assets]
 directory = "./public"
+binding = "ASSETS"
+
+[[durable_objects.bindings]]
+name = "COUNTER"
+class_name = "Counter"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Counter"]

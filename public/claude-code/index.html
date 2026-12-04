@@ -7,7 +7,7 @@
 <meta property="og:title" content="Claude Code Generator">
 <meta property="og:description" content="Make your own Claude Code terminal meme.">
 <meta name="theme-color" content="#faf9f5">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg stroke='%23d97757' stroke-width='2.6' stroke-linecap='round'%3E%3Cpath d='M12 2.5v19'/%3E%3Cpath d='M3.8 7.25l16.4 9.5'/%3E%3Cpath d='M3.8 16.75l16.4-9.5'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ctext x='12' y='12' font-size='24' text-anchor='middle' dominant-baseline='central' fill='%23d97757'%3E%E2%9C%BB%3C/text%3E%3C/svg%3E">
 <style>html{-webkit-text-size-adjust:100%}[hidden]{display:none!important}</style>
 <title>Claude Code Generator</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -26,7 +26,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:13px/1.45 Inter,ui-sans
 .wrap{max-width:720px;margin:0 auto;padding-block:20px 32px;padding-left:max(4vw,12px,env(safe-area-inset-left,0px));padding-right:max(4vw,12px,env(safe-area-inset-right,0px))}
 .top{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:10px}
 h1{font:400 21px/1.15 "Source Serif 4",Georgia,serif;letter-spacing:-.01em;margin:0;flex:1;display:flex;align-items:center;gap:7px;white-space:nowrap;min-width:max-content}
-h1 svg{width:16px;height:16px;color:var(--clay);flex:none}
+.mk{color:var(--clay);font:18px/1 var(--mono);flex:none}
 .acts{display:flex;gap:6px}
 canvas{display:block;max-width:100%;height:auto;border-radius:5px;background:#141011}
 button{font:inherit;font-size:12.5px;height:28px;padding:0 10px;border-radius:7px;border:1px solid var(--line);background:var(--field);color:var(--ink);cursor:pointer;white-space:nowrap}
@@ -35,6 +35,7 @@ button:active{transform:scale(.97)}
 :focus-visible{outline:2px solid var(--clay);outline-offset:1px}
 .pri{background:var(--clay);border-color:var(--clay);color:#fff}
 .pri:hover{background:var(--clay-d);border-color:var(--clay-d)}
+.cnt{display:inline-flex;align-items:center;height:20px;padding:0 8px;border:1px solid var(--line);border-radius:999px;background:var(--field);font:500 11.5px/1 Inter,ui-sans-serif,system-ui,sans-serif;letter-spacing:0;color:var(--ink);font-variant-numeric:tabular-nums}
 .msg{font-size:12px;color:var(--mute);margin-top:4px;min-height:17px}
 .msg.err{color:var(--bad)}
 .out img{max-width:100%;border-radius:5px;display:block;margin-bottom:6px}
@@ -74,7 +75,7 @@ footer a:hover{color:var(--ink)}
 <body>
 <div class="wrap">
   <div class="top">
-    <h1><svg viewBox="0 0 24 24" aria-hidden="true"><g stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 2.5v19"/><path d="M3.8 7.25l16.4 9.5"/><path d="M3.8 16.75l16.4-9.5"/></g></svg>Claude Code Generator</h1>
+    <h1><span class="mk" aria-hidden="true">✻</span>Claude Code Generator<span class="cnt" id="stat" hidden></span></h1>
     <div class="acts">
       <label class="tg"><input type="checkbox" id="anim" checked>Animate</label>
       <button id="play" type="button">Replay</button>
@@ -157,7 +158,7 @@ let raf=0,cur=0,CW=14.4;
 const M=()=>Math.round(CW*.5),TXf=()=>M()+Math.round(CW*2.5),IXf=()=>M()+Math.round(CW*.75);
 function wrap(ctx,text,maxW){const out=[];for(const para of text.split('\n')){let line='';for(const ch of para){const test=line+ch;if(line&&ctx.measureText(test).width>maxW){if(ch===' '){out.push(line);line='';continue}const sp=line.lastIndexOf(' ');if(sp>0){out.push(line.slice(0,sp));line=line.slice(sp+1)+ch}else{out.push(line);line=ch}}else line=test}out.push(line)}return out}
 function chevron(ctx,x,y){ctx.save();ctx.strokeStyle=CHEV;ctx.lineWidth=FS*.12;ctx.lineJoin='miter';const h=FS*.28,w=FS*.15;ctx.beginPath();ctx.moveTo(x-w,y-h);ctx.lineTo(x+w,y);ctx.lineTo(x-w,y+h);ctx.stroke();ctx.restore()}
-function star(ctx,x,y,a,c){ctx.save();ctx.translate(x,y);ctx.rotate(a);ctx.strokeStyle=c;ctx.lineWidth=FS*.095;ctx.lineCap='round';const r=FS*.28;for(let k=0;k<3;k++){const t=k*Math.PI/3+Math.PI/2;ctx.beginPath();ctx.moveTo(-Math.cos(t)*r,-Math.sin(t)*r);ctx.lineTo(Math.cos(t)*r,Math.sin(t)*r);ctx.stroke()}ctx.restore()}
+function glyph(ctx,ch,x,y,c){ctx.fillStyle=c;ctx.textAlign='center';ctx.fillText(ch,x,y);ctx.textAlign='start'}
 function lines(ctx,ls,x,y0,limit,color){ctx.fillStyle=color;let left=limit,ex=x,ey=y0+RH/2;for(let i=0;i<ls.length;i++){if(i>0&&left<=0)break;const ch=[...ls[i]];const s=ch.slice(0,Math.max(0,left)).join('');const cy=y0+RH*i+RH/2;ctx.fillText(s,x,cy);ex=x+ctx.measureText(s).width;ey=cy;left-=ch.length}return{x:ex,y:ey}}
 const foot=()=>`${pastOf()} for ${durText()} · done ${timeText()}`;
 function layout(){const ctx=cv.getContext('2d');ctx.font=FS+'px '+MONO;CW=ctx.measureText('M').width||CW;const TX=TXf(),tw=MAXW-TX-M()*2;
@@ -174,12 +175,12 @@ ctx.fillStyle=BAND;ctx.fillRect(M(),L.top,L.W-M()*2,L.pl.length*RH);
 chevron(ctx,IX,L.top+RH/2);
 const e=lines(ctx,L.pl,TX,L.top,st.pc==null?1e9:st.pc,FG);
 if(st.cursor){ctx.fillStyle='#e6e6e6';ctx.fillRect(e.x+1,e.y-RH/2+2,Math.round(CW),RH-4)}
-if(st.spin!=null){const cy=L.rTop+RH/2;ctx.fillStyle=CLAY;ctx.textAlign='center';ctx.fillText(SPIN[st.spin%SPIN.length],IX,cy);ctx.textAlign='start';const s=ingOf()+'… ';ctx.fillStyle=CLAY;ctx.fillText(s,TX,cy);ctx.fillStyle='#7d7d7d';ctx.fillText('(esc to interrupt)',TX+ctx.measureText(s).width,cy);return}
+if(st.spin!=null){const cy=L.rTop+RH/2;glyph(ctx,SPIN[st.spin%SPIN.length],IX,cy,CLAY);const s=ingOf()+'… ';ctx.fillStyle=CLAY;ctx.fillText(s,TX,cy);ctx.fillStyle='#7d7d7d';ctx.fillText('(esc to interrupt)',TX+ctx.measureText(s).width,cy);return}
 if(st.noResp)return;
 ctx.fillStyle=FG;ctx.beginPath();ctx.arc(IX,L.rTop+RH/2,FS*.27,0,Math.PI*2);ctx.fill();
 lines(ctx,L.rl,TX,L.rTop,st.rc==null?1e9:st.rc,FG);
 if(st.noFoot)return;
-const fc=L.fTop+RH/2;star(ctx,IX,fc,0,DIM);ctx.fillStyle=DIM;ctx.fillText(foot(),TX,fc)}
+const fc=L.fTop+RH/2;glyph(ctx,'✻',IX,fc,DIM);ctx.fillStyle=DIM;ctx.fillText(foot(),TX,fc)}
 const stop=()=>{if(raf)cancelAnimationFrame(raf);raf=0};
 const count=ls=>ls.reduce((a,l)=>a+[...l].length,0);
 const AN=$('anim');
@@ -206,10 +207,15 @@ function counters(){for(const k in LIM){const n=[...F[k].value].length;const el=
 function showImg(url){$('outimg').src=url;$('out').hidden=false}
 function persist(){try{localStorage.setItem('ccgen',JSON.stringify({p:F.p.value,r:F.r.value,v:pastOf(),d:durParts(),t:F.t.value}))}catch(e){}}
 function setVerb(v){if(V.some(x=>x[0]===v)){F.v.value=v;VC.value='';VC.hidden=true}else{F.v.value=CUSTOM;VC.value=v;VC.hidden=false}}
+const ST=$('stat');let counted=false;
+const showCount=d=>{const n=d&&d.count;if(!Number.isInteger(n)||n<1)return;ST.textContent=`${n.toLocaleString('en-US')} dev${n===1?'':'s'} roasted`;ST.hidden=false};
+const countReq=init=>fetch('/api/count',init).then(r=>r.ok?r.json():null).then(showCount).catch(()=>{});
+countReq();
+function bump(){if(counted)return;counted=true;countReq({method:'POST'})}
 $('play').onclick=play;
-$('copy').onclick=async()=>{if(!validateAll())return;stop();draw();try{const blob=await new Promise(r=>cv.toBlob(r,'image/png'));if(!navigator.clipboard||!window.ClipboardItem)throw 0;await navigator.clipboard.write([new ClipboardItem({'image/png':blob})]);say('Copied')}catch(e){showImg(cv.toDataURL('image/png'));say('Clipboard blocked here. Long-press or right-click the image below',true)}};
+$('copy').onclick=async()=>{if(!validateAll())return;stop();draw();bump();try{const blob=await new Promise(r=>cv.toBlob(r,'image/png'));if(!navigator.clipboard||!window.ClipboardItem)throw 0;await navigator.clipboard.write([new ClipboardItem({'image/png':blob})]);say('Copied')}catch(e){showImg(cv.toDataURL('image/png'));say('Clipboard blocked here. Long-press or right-click the image below',true)}};
 let dl=null;Promise.resolve(window.claude?.use?.('downloads')).then(d=>{dl=d||null}).catch(()=>{});
-$('save').onclick=async()=>{if(!validateAll())return;stop();draw();
+$('save').onclick=async()=>{if(!validateAll())return;stop();draw();bump();
 if(!dl){const blob=await new Promise(r=>cv.toBlob(r,'image/png'));const name='claude-code-generator-'+Date.now()+'.png';const file=new File([blob],name,{type:'image/png'});
 try{if(matchMedia('(pointer:coarse)').matches&&navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file]});return}}catch(e){if(e&&e.name==='AbortError')return}
 try{const u=URL.createObjectURL(blob);const a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);say('Saved')}catch(e){showImg(cv.toDataURL('image/png'));say('Long-press or right-click the image to save')}return}
