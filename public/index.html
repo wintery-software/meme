@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Small meme generators by Wintery.">
+<meta property="og:title" content="Memes">
+<meta property="og:description" content="Small meme generators by Wintery.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)">
+<title>Memes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, quiet index of small tools
+   IDEA a shadcn/ui card list: zinc neutrals, fine borders, no brand colour
+   PICTURE each card opens with a live-looking preview of its meme
+   COLOUR white / zinc-950 ground, zinc borders and muted text, no accent
+   TYPE Geist for everything, Geist Mono inside previews
+   LAYOUT modest header, then a card grid: 2 columns on a laptop, 1 on a phone */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#09090b);--fg:light-dark(#09090b,#fafafa);--card:light-dark(#ffffff,#09090b);--muted:light-dark(#f4f4f5,#18181b);--muted-fg:light-dark(#71717a,#a1a1aa);--border:light-dark(#e4e4e7,#27272a);--ring:light-dark(#a1a1aa,#52525b);--hover:light-dark(#d4d4d8,#3f3f46);--sans:Geist,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"Geist Mono",ui-monospace,Menlo,monospace}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+.wrap{max-width:880px;margin:0 auto;padding-block:clamp(40px,8vw,88px) 40px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+header{margin-bottom:32px}
+h1{font-weight:600;font-size:clamp(30px,5vw,40px);line-height:1.1;letter-spacing:-.025em;margin:0 0 8px}
+.lead{margin:0;color:var(--muted-fg);font-size:16px;max-width:52ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:16px;list-style:none;margin:0;padding:0}
+.card{display:flex;flex-direction:column;height:100%;border:1px solid var(--border);border-radius:12px;background:var(--card);color:inherit;text-decoration:none;box-shadow:0 1px 2px rgb(0 0 0/.05);transition:border-color .15s,box-shadow .15s}
+.card:hover{border-color:var(--hover);box-shadow:0 2px 8px rgb(0 0 0/.06)}
+.card:focus-visible{outline:2px solid var(--ring);outline-offset:2px}
+.frame{margin:6px 6px 0;padding:16px;border-radius:8px;background:var(--muted)}
+.shot{background:#141011;color:#f4f4f4;border-radius:6px;padding:14px 14px 12px;font:12.5px/1.6 var(--mono);box-shadow:0 1px 3px rgb(0 0 0/.12)}
+.shot div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.shot .p{background:#3b3a3a;margin:0 -6px 8px;padding:1px 6px;border-radius:2px}
+.shot .p::before{content:"> ";color:#8f8f8f}
+.shot .r::before{content:"● "}
+.shot .f{color:#a3a3a3;margin-top:8px}
+.shot .f::before{content:"✻ "}
+.body{display:flex;align-items:center;gap:12px;padding:14px 18px}
+.body>div{flex:1}
+.body h2{font-size:16px;font-weight:600;letter-spacing:-.01em;line-height:1.35;margin:0 0 2px}
+.body p{margin:0;color:var(--muted-fg);font-size:14px}
+.go{flex:none;display:grid;place-items:center;width:32px;height:32px;border:1px solid var(--border);border-radius:8px;color:var(--muted-fg);transition:background .15s,color .15s}
+.go svg{width:16px;height:16px}
+.card:hover .go{background:var(--muted);color:var(--fg)}
+footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--border);display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;color:var(--muted-fg);font-size:13px}
+footer a{color:inherit;text-underline-offset:3px}
+footer a:hover{color:var(--fg)}
+@media(prefers-reduced-motion:reduce){.card,.go{transition:none}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header>
+    <h1>Memes</h1>
+  </header>
+  <ul class="grid">
+    <li>
+      <a class="card" href="/claude-code/">
+        <div class="frame">
+          <div class="shot" aria-hidden="true">
+            <div class="p">make this 100x faster</div>
+            <div class="r">hell no</div>
+            <div class="f">Churned for 2s · done 5:18 AM</div>
+          </div>
+        </div>
+        <div class="body">
+          <div>
+            <h2>Claude Code Generator</h2>
+          </div>
+          <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+        </div>
+      </a>
+    </li>
+  </ul>
+</main>
+</body>
+</html>
