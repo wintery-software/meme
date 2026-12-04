@@ -151,6 +151,7 @@ const cv=$('cv');
 const MAXW=720,MINW=360,DPR=2;
 const FS=24,RH=Math.round(FS*1.1);
 const BG='#141011',BAND='#3b3a3a',FG='#f4f4f4',DIM='#a3a3a3',CHEV='#8f8f8f',CLAY='#d97757';
+const SPIN0=['·','✢','*','✶','✻','✽'],SPIN=[...SPIN0,...SPIN0.slice().reverse()];
 const MONO="Menlo,'SF Mono','DejaVu Sans Mono','JetBrains Mono',ui-monospace,Consolas,monospace";
 let raf=0,cur=0,CW=14.4;
 const M=()=>Math.round(CW*.5),TXf=()=>M()+Math.round(CW*2.5),IXf=()=>M()+Math.round(CW*.75);
@@ -173,7 +174,7 @@ ctx.fillStyle=BAND;ctx.fillRect(M(),L.top,L.W-M()*2,L.pl.length*RH);
 chevron(ctx,IX,L.top+RH/2);
 const e=lines(ctx,L.pl,TX,L.top,st.pc==null?1e9:st.pc,FG);
 if(st.cursor){ctx.fillStyle='#e6e6e6';ctx.fillRect(e.x+1,e.y-RH/2+2,Math.round(CW),RH-4)}
-if(st.spin!=null){const cy=L.rTop+RH/2;star(ctx,IX,cy,st.spin,CLAY);const s=ingOf()+'… ';ctx.fillStyle=CLAY;ctx.fillText(s,TX,cy);ctx.fillStyle='#7d7d7d';ctx.fillText('(esc to interrupt)',TX+ctx.measureText(s).width,cy);return}
+if(st.spin!=null){const cy=L.rTop+RH/2;ctx.fillStyle=CLAY;ctx.textAlign='center';ctx.fillText(SPIN[st.spin%SPIN.length],IX,cy);ctx.textAlign='start';const s=ingOf()+'… ';ctx.fillStyle=CLAY;ctx.fillText(s,TX,cy);ctx.fillStyle='#7d7d7d';ctx.fillText('(esc to interrupt)',TX+ctx.measureText(s).width,cy);return}
 if(st.noResp)return;
 ctx.fillStyle=FG;ctx.beginPath();ctx.arc(IX,L.rTop+RH/2,FS*.27,0,Math.PI*2);ctx.fill();
 lines(ctx,L.rl,TX,L.rTop,st.rc==null?1e9:st.rc,FG);
@@ -191,7 +192,7 @@ const T1=pn*pd+200,T2=T1+500,T3=T2+1500,T4=T3+rn*rd+100,T5=T4+400,t0=performance
 const tick=now=>{const e=now-t0;let st;
 if(e<T1)st={pc:Math.floor(e/pd),cursor:true,noResp:true};
 else if(e<T2)st={cursor:Math.floor(e/350)%2===0,noResp:true};
-else if(e<T3)st={spin:(e-T2)/160};
+else if(e<T3)st={spin:Math.floor((e-T2)/120)};
 else if(e<T4)st={rc:Math.floor((e-T3)/rd),noFoot:true};
 else if(e<T5)st={noFoot:true};
 else{draw();raf=0;return}
