@@ -64,6 +64,9 @@ input[type=time]{width:9.4em}
 .bad{border-color:var(--bad)!important}
 .e{font-size:.85em;color:var(--bad);margin-top:.2em}
 .e:empty{display:none}
+footer{margin-top:32px;padding-top:16px;border-top:1px solid var(--line);font-size:12px;color:var(--mute)}
+footer a{color:inherit;text-underline-offset:3px}
+footer a:hover{color:var(--ink)}
 @media(max-width:560px){h1{font-size:18px}.g2{grid-template-columns:minmax(0,1fr)}.g3{grid-template-columns:minmax(0,1fr) auto}.g3>.f:first-child{grid-column:1/-1}}
 @media(pointer:coarse){form{font-size:16px;width:123.077%;transform:scale(.8125);transform-origin:0 0}}
 </style>
@@ -104,6 +107,7 @@ input[type=time]{width:9.4em}
       <div class="f"><label class="lab" for="ft"><span>Done at</span></label><div class="tm"><input id="ft" type="time" step="60"><button type="button" id="now">Now</button></div><div class="e" id="e_t"></div></div>
     </div>
   </form>
+  <footer><a href="https://wintery.io">wintery.io</a></footer>
 </div>
 
 <script>
